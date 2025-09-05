@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEDPICC – Flask</title>
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2/css/pico.min.css">
+  <style>
+    .score-badge { padding: 0.2rem 0.5rem; border-radius: 0.5rem; background: var(--primary); color: white; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .muted { color: var(--muted-color); }
+    .tag { display:inline-flex; gap:.35rem; padding:.2rem .5rem; border-radius:.5rem; background:var(--muted-border-color); }
+    .kpi { display:flex; justify-content:space-between; align-items:center; }
+    .health-card { display:flex; gap:1rem; align-items:stretch; }
+    .health-bar { flex: 1; border:2px solid #333; height: 46px; border-radius:6px; overflow:hidden; background:#fff; }
+    .health-bar > span { display:block; height:100%; }
+
+    .cat-box { width:42px; height:42px; border:2px solid #333; border-radius:6px; display:inline-block; }
+    .medpicc-strip { display:flex; gap:.25rem; flex-wrap:wrap; }
+
+    .container-narrow { max-width: 1100px; }
+  </style>
+</head>
+<body>
+  <nav class="container-narrow">
+    <ul>
+      <li><strong>MEDPICC Workspace</strong></li>
+    </ul>
+    <ul>
+      <li><a href="{{ url_for('index') }}">Deals</a></li>
+      <li><a href="{{ url_for('deal_new') }}">New Deal</a></li>
+      <li>
+        <form action="{{ url_for('import_json') }}" method="post" enctype="multipart/form-data" style="display:flex; gap:.5rem;">
+          <input type="file" name="file" accept="application/json">
+          <button type="submit" class="secondary">Import</button>
+        </form>
+      </li>
+      <li><a class="contrast" href="{{ url_for('export_json') }}">Export JSON</a></li>
+    </ul>
+  </nav>
+  <main class="container container-narrow">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <article class="{{ 'secondary' if category=='success' else 'contrast' }}">
+            {{ message }}
+          </article>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

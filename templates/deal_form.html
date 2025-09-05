@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ 'Edit' if deal else 'New' }} Deal</h2>
+  <form method="post" id="deal-form">
+    <div class="grid-2">
+      <label>Name
+        <input type="text" name="name" value="{{ deal.name if deal else '' }}" required>
+      </label>
+      <label>Owner
+        <input type="text" name="owner" value="{{ deal.owner if deal else '' }}">
+      </label>
+      <label>Account
+        <input type="text" name="account" value="{{ deal.account if deal else '' }}">
+      </label>
+      <label>Stage
+        <input type="text" name="stage" value="{{ deal.stage if deal else 'Discovery' }}">
+      </label>
+      <label>Amount
+        <input type="number" name="amount" value="{{ deal.amount if deal and deal.amount is not none else '' }}">
+      </label>
+      <label>Close date
+        <input type="date" name="close_date" value="{{ deal.close_date if deal and deal.close_date else '' }}">
+      </label>
+    </div>
+    <label>Notes
+      <textarea name="notes" rows="3">{{ deal.notes if deal else '' }}</textarea>
+    </label>
+
+    <details open>
+      <summary><strong>MEDPICC</strong></summary>
+      {% for key, title, helper in MEDPICC_FIELDS %}
+      {% set b = (blocks[key] if blocks else None) %}
+      <article>
+        <header class="kpi">
+          <div>
+            <span class="cat-box" style="background: {{ score_color_0_5(b.score if b else 0) }};" title="{{ title }}: {{ (b.score if b else 0) }}/5"></span>
+            <strong style="margin-left:.5rem;">{{ title }}</strong> <small class="muted">{{ helper }}</small>
+          </div>
+          <span class="tag">{{ (b.score if b else 0) }}/5</span>
+        </header>
+        <div class="grid-2">
+          <label>Summary
+            <textarea name="{{ key }}_summary" rows="5">{{ b.summary if b else '' }}</textarea>
+          </label>
+          <div>
+            <label>Signals / Evidence (one per line)</label>
+            <textarea name="{{ key }}_signals_text" rows="4">{% if b %}{{ b.signals_list()|join("\n") }}{% endif %}</textarea>
+            <label>Risks / Gaps (one per line)</label>
+            <textarea name="{{ key }}_risks_text" rows="4">{% if b %}{{ b.risks_list()|join("\n") }}{% endif %}</textarea>
+            <label>Next Steps (one per line)</label>
+            <textarea name="{{ key }}_next_steps_text" rows="4">{% if b %}{{ b.steps_list()|join("\n") }}{% endif %}</textarea>
+          </div>
+        </div>
+        <div class="grid-2">
+          <label>Score (0–5)
+            <input type="number" min="0" max="5" name="{{ key }}_score" value="{{ b.score if b else 0 }}">
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="{{ key }}_yes" {{ 'checked' if b and b.yes else '' }}>
+            Got it
+          </label>
+        </div>
+      </article>
+      {% endfor %}
+    </details>
+
+    <footer>
+      <button type="submit">Save</button>
+    </footer>
+  </form>
+
+  {% if deal %}
+  <form method="post" action="{{ url_for('deal_delete', deal_id=deal.id) }}" onsubmit="return confirm('Delete this deal?')">
+    <button class="secondary" type="submit">Delete</button>
+  </form>
+  {% endif %}
+{% endblock %}

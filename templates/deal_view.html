@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="kpi">
+    <h2>{{ deal.name }}</h2>
+    <div>
+      <span class="tag">Stage: {{ deal.stage }}</span>
+      <span class="tag">Amount: {{ deal.amount if deal.amount is not none else '—' }}</span>
+      <span class="tag">Close: {{ deal.close_date or '—' }}</span>
+    </div>
+  </header>
+  <p class="muted">Owner: {{ deal.owner or '—' }} • Account: {{ deal.account or '—' }}</p>
+
+  <!-- Overall color-coded health summary (no legend) -->
+  <article>
+    <header class="kpi">
+      <strong>Deal Health</strong>
+      <span>{{ deal.score_pct() }}%</span>
+    </header>
+    <div class="health-card">
+      <div class="health-bar">
+        <span style="width: {{ deal.score_pct() }}%; background: {{ health_color(deal.score_pct()) }};"></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- MEDPICC snapshot: one square per category reflecting its 0–5 -->
+  <article>
+    <header class="kpi">
+      <strong>MEDPICC Category Snapshot</strong>
+      <small class="muted">0=red → 5=bright green</small>
+    </header>
+    <div class="medpicc-strip" aria-label="MEDPICC snapshot">
+      {% for key, title, helper in MEDPICC_FIELDS %}
+        {% set b = blocks[key] %}
+        <span class="cat-box" style="background: {{ score_color_0_5(b.score) }};" title="{{ title }}: {{ b.score }}/5"></span>
+      {% endfor %}
+    </div>
+  </article>
+
+  {% for key, title, helper in MEDPICC_FIELDS %}
+  {% set b = blocks[key] %}
+  <article>
+    <header class="kpi">
+      <div>
+        <span class="cat-box" style="background: {{ score_color_0_5(b.score) }};" title="{{ title }}: {{ b.score }}/5"></span>
+        <strong style="margin-left:.5rem;">{{ title }}</strong> <small class="muted">{{ helper }}</small>
+      </div>
+      <span class="tag">{{ b.score }}/5</span>
+    </header>
+    <details>
+      <summary>Details</summary>
+      <div class="grid-2">
+        <div>
+          <h5>Summary</h5>
+          <p>{{ b.summary or '—' }}</p>
+        </div>
+        <div>
+          <h5>Signals</h5>
+          <ul>
+            {% for s in b.signals_list() %}<li>{{ s }}</li>{% else %}<li>—</li>{% endfor %}
+          </ul>
+          <h5>Risks</h5>
+          <ul>
+            {% for s in b.risks_list() %}<li>{{ s }}</li>{% else %}<li>—</li>{% endfor %}
+          </ul>
+          <h5>Next Steps</h5>
+          <ul>
+            {% for s in b.steps_list() %}<li>{{ s }}</li>{% else %}<li>—</li>{% endfor %}
+          </ul>
+          <p class="muted">Got it: {{ 'Yes' if b.yes else 'No' }}</p>
+        </div>
+      </div>
+    </details>
+  </article>
+  {% endfor %}
+
+  <footer>
+    <a href="{{ url_for('deal_edit', deal_id=deal.id) }}">Edit</a>
+    <a class="secondary" href="{{ url_for('index') }}">Back</a>
+  </footer>
+{% endblock %}

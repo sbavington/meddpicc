@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Deals</h2>
+
+  <form method="get" style="display:flex; gap:.5rem; align-items:center; margin-bottom:1rem;">
+    <label style="margin:0;">Owner</label>
+    <select name="owner" onchange="this.form.submit()">
+      <option value="">All</option>
+      {% for o in owners %}
+        <option value="{{ o }}" {{ 'selected' if o == selected_owner else '' }}>{{ o }}</option>
+      {% endfor %}
+    </select>
+    {% if selected_owner %}<a href="{{ url_for('index') }}">Clear</a>{% endif %}
+  </form>
+
+  {% if deals|length == 0 %}
+    <p class="muted">No deals yet. Create one to get started.</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Account</th><th>Owner</th><th>Stage</th><th>Overall</th><th>MEDPICC</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for d in deals %}
+      <tr>
+        <td><a href="{{ url_for('deal_view', deal_id=d.id) }}">{{ d.name }}</a></td>
+        <td>{{ d.account or '—' }}</td>
+        <td>{{ d.owner or '—' }}</td>
+        <td>{{ d.stage }}</td>
+        <td>
+          <div class="health-bar" title="{{ d.score_pct() }}%">
+            <span style="width: {{ d.score_pct() }}%; background: {{ health_color(d.score_pct()) }};"></span>
+          </div>
+        </td>
+        <td>
+          <div class="medpicc-strip" aria-label="MEDPICC snapshot">
+            {% for key, title, helper in MEDPICC_FIELDS %}
+              {% set b = (d.blocks | selectattr('key', 'equalto', key) | list | first) %}
+              <span class="cat-box" style="background: {{ score_color_0_5(b.score if b else 0) }};" title="{{ title }}: {{ (b.score if b else 0) }}/5"></span>
+            {% endfor %}
+          </div>
+        </td>
+        <td><a href="{{ url_for('deal_edit', deal_id=d.id) }}">Edit</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+{% endblock %}

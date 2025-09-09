@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ deal.name }} — {{ deal.account }}</h2>
+<p><strong>Stage:</strong> {{ deal.stage or '-' }} | <strong>Close:</strong> {{ deal.close_date or '-' }} | <strong>Score:</strong> {{ deal.score }}</p>
+
+<article>
+  <h3>MEDDPICC</h3>
+  <ul>
+    <li><strong>Metrics:</strong> {{ deal.metrics or '—' }}</li>
+    <li><strong>Economic Buyer:</strong> {{ deal.economic_buyer or '—' }}</li>
+    <li><strong>Decision Criteria:</strong> {{ deal.decision_criteria or '—' }}</li>
+    <li><strong>Decision Process:</strong> {{ deal.decision_process or '—' }}</li>
+    <li><strong>Paper Process:</strong> {{ deal.paper_process or '—' }}</li>
+    <li><strong>Identify Pain:</strong> {{ deal.identify_pain or '—' }}</li>
+    <li><strong>Champion:</strong> {{ deal.champion or '—' }}</li>
+    <li><strong>Competition:</strong> {{ deal.competition or '—' }}</li>
+  </ul>
+</article>
+
+<article>
+  <h3>Risks & Next Steps</h3>
+  <p>{{ deal.risks or '—' }}</p>
+  <p>{{ deal.next_steps or '—' }}</p>
+</article>
+
+<p><a href="/deals/{{ deal.id }}/edit">Edit</a></p>
+{% endblock %}

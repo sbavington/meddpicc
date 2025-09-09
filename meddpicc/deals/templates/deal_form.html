@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="grid">
+  <input name="name" placeholder="Name" value="{{ deal and deal.name }}" required>
+  <input name="account" placeholder="Account" value="{{ deal and deal.account }}" required>
+  <input name="owner" placeholder="Owner" value="{{ deal and deal.owner }}">
+  <input name="stage" placeholder="Stage" value="{{ deal and deal.stage }}">
+  <input name="close_date" placeholder="Close Date (YYYY-MM-DD)" value="{{ deal and deal.close_date }}">
+  <input name="amount" placeholder="Amount (minor units)" value="{{ deal and deal.amount }}">
+  <input name="currency" placeholder="Currency" value="{{ deal and deal.currency }}">
+  <textarea name="metrics" placeholder="Metrics">{{ deal and deal.metrics }}</textarea>
+  <textarea name="economic_buyer" placeholder="Economic Buyer">{{ deal and deal.economic_buyer }}</textarea>
+  <textarea name="decision_criteria" placeholder="Decision Criteria">{{ deal and deal.decision_criteria }}</textarea>
+  <textarea name="decision_process" placeholder="Decision Process">{{ deal and deal.decision_process }}</textarea>
+  <textarea name="paper_process" placeholder="Paper Process">{{ deal and deal.paper_process }}</textarea>
+  <textarea name="identify_pain" placeholder="Identify Pain">{{ deal and deal.identify_pain }}</textarea>
+  <textarea name="champion" placeholder="Champion">{{ deal and deal.champion }}</textarea>
+  <textarea name="competition" placeholder="Competition">{{ deal and deal.competition }}</textarea>
+  <textarea name="risks" placeholder="Risks">{{ deal and deal.risks }}</textarea>
+  <textarea name="next_steps" placeholder="Next Steps">{{ deal and deal.next_steps }}</textarea>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

@@ -1,20 +1,4 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-*.log
-
-# Virtual envs
-.venv/
-venv/
-
-# Environment & secrets
-.env
-*.env
-
-# OS/editor cruft
-.DS_Store
-Thumbs.db
-
 *.db
+medpicc.db.bak
 instance/
+__pycache__/
